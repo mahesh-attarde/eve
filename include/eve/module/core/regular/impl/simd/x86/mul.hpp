@@ -66,7 +66,11 @@ namespace eve::_
       else  if constexpr( c == category::float32x8  ) return _mm256_mul_ps(a, b);
       else  if constexpr( c == category::float32x4  ) return _mm_mul_ps(a, b);
       else  if constexpr( c == category::int64x8    ) return _mm512_mullo_epi64(a, b);
+      else  if constexpr( c == category::int64x4    ) return _mm256_mullo_epi64(a, b);
+      else  if constexpr( c == category::int64x2    ) return _mm_mullo_epi64(a, b);
       else  if constexpr( c == category::uint64x8   ) return _mm512_mullo_epi64(a, b);
+      else  if constexpr( c == category::uint64x4   ) return _mm256_mullo_epi64(a, b);
+      else  if constexpr( c == category::uint64x2   ) return _mm_mullo_epi64(a, b);
       else  if constexpr( c == category::int32x16   ) return _mm512_mullo_epi32(a, b);
       else  if constexpr( c == category::uint32x16  ) return _mm512_mullo_epi32(a, b);
       else  if constexpr (match(c, category::float16))
@@ -193,6 +197,12 @@ namespace eve::_
         else if constexpr (c == category::float16x16)         return _mm256_mask_mul_ph(src, m, a, b);
         else if constexpr (c == category::float16x8)          return _mm_mask_mul_ph(src, m, a, b);
       }
+      else if constexpr (c == category::int64x8)    return _mm512_mask_mullo_epi64(src, m, a, b);
+      else if constexpr (c == category::int64x4)    return _mm256_mask_mullo_epi64(src, m, a, b);
+      else if constexpr (c == category::int64x2)    return _mm_mask_mullo_epi64(src, m, a, b);
+      else if constexpr (c == category::uint64x8)   return _mm512_mask_mullo_epi64(src, m, a, b);
+      else if constexpr (c == category::uint64x4)   return _mm256_mask_mullo_epi64(src, m, a, b);
+      else if constexpr (c == category::uint64x2)   return _mm_mask_mullo_epi64(src, m, a, b);
       else                                          return mul[opts][cx].retarget(cpu_{}, a, b);
     }
   }
